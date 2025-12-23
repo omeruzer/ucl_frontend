@@ -62,6 +62,17 @@
               Fikstürler
             </router-link>
             <router-link
+              to="/predictions"
+              class="py-4 text-sm font-medium transition-all duration-200 border-b-2"
+              :class="
+                $route.path === '/predictions'
+                  ? 'text-blue-600 border-blue-600'
+                  : 'text-gray-600 border-transparent hover:text-gray-900 hover:border-gray-300'
+              "
+            >
+              Tahminler
+            </router-link>
+            <router-link
               to="/playoffs"
               class="py-4 text-sm font-medium transition-all duration-200 border-b-2"
               :class="

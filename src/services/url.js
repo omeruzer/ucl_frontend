@@ -43,4 +43,7 @@ export const URL = {
 
   // Champion
   getChampion: (leagueId) => `${baseUrl}/get-champion/${leagueId}`,
+
+  // Predictions
+  predictions: `${baseUrl}/predictions`,
 };

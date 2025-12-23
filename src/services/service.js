@@ -37,14 +37,21 @@ client.interceptors.response.use(
       });
     }
 
-    if (error.response.status === 401 && window.location.pathname !== "/login") {
+    if (
+      error.response.status === 401 &&
+      window.location.pathname !== "/login"
+    ) {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
       window.location.href = "/login";
-      return Promise.reject({ message: "Oturum süren doldu. Tekrar giriş yap." });
+      return Promise.reject({
+        message: "Oturum süren doldu. Tekrar giriş yap.",
+      });
     }
 
-    return Promise.reject(error.response.data || { message: "Bir hata oluştu." });
+    return Promise.reject(
+      error.response.data || { message: "Bir hata oluştu." }
+    );
   }
 );
 
@@ -65,7 +72,6 @@ export const leagueApi = {
   resetLeague() {
     return client.get(URL.resetLeague);
   },
-
 };
 
 /**
@@ -153,6 +159,11 @@ export const playoffApi = {
   // CHAMPION
   getChampion(leagueId) {
     return client.get(URL.getChampion(leagueId));
+  },
+};
+export const predictionApi = {
+  getPredictions() {
+    return client.get(URL.predictions);
   },
 };
 
