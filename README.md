@@ -1,38 +1,44 @@
-# ucl_fe
+# Şampiyonlar Ligi Simülasyonu - Frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+Vue.js 3 tabanlı Şampiyonlar Ligi turnuva simülasyon uygulaması.
 
-## Recommended IDE Setup
+## 🔧 Gereksinimler
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Node.js >= 18.x
+- npm >= 9.x veya yarn >= 1.22.x
 
-## Recommended Browser Setup
+## 📦 Kurulum
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+### 1. Bağımlılıkları Yükleyin
+```bash
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+### 2. API URL Ayarları
 
-```sh
+`src/constant/constant.js` dosyasını açın ve backend API URL'inizi ayarlayın:
+```javascript
+export const BASE_URL = 'http://localhost:8000/api';
+```
+
+### 3. Geliştirme Sunucusunu Başlatın
+```bash
 npm run dev
 ```
 
-### Compile and Minify for Production
+Uygulama: `http://localhost:5173`
 
-```sh
+### 4. Production Build (Opsiyonel)
+```bash
 npm run build
 ```
+
+Build dosyaları `dist/` klasöründe oluşturulur.
+
+## 🚀 Kullanıma Hazır!
+
+Backend API'nin çalıştığından emin olun ve tarayıcınızda `http://localhost:5173` adresine gidin.
+
+---
+
+**Not:** Backend API varsayılan olarak `http://localhost:8000/api` adresinde çalışmalıdır. Farklı bir port kullanıyorsanız `src/constant/constant.js` dosyasından değiştirin.
