@@ -29,7 +29,7 @@
           <div class="mb-6">
             <!-- Group Selector -->
             <div class="mb-4">
-              <label class="block text-sm font-medium text-gray-700 mb-1"
+              <label class="block text-sm font-medium text-gray-700 mb-3"
                 >Grup Seçin</label
               >
               <div class="flex flex-wrap gap-2">
@@ -51,7 +51,7 @@
 
             <!-- Week Selector -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1"
+              <label class="block text-sm font-medium text-gray-700 mb-3"
                 >Hafta Seçin</label
               >
               <div class="flex flex-wrap gap-2">
@@ -151,35 +151,6 @@
 
           <div v-else class="p-12 text-center">
             <p class="text-gray-500">Bu hafta için maç bulunamadı</p>
-          </div>
-        </div>
-
-        <!-- Stats -->
-        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-          <h3 class="font-semibold text-gray-900 mb-4">Genel Durum</h3>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div class="bg-white p-4 rounded-lg border border-gray-200">
-              <p class="text-xs text-gray-600 mb-1">Toplam Maç</p>
-              <p class="text-2xl font-bold text-gray-900">96</p>
-            </div>
-            <div class="bg-white p-4 rounded-lg border border-gray-200">
-              <p class="text-xs text-gray-600 mb-1">Oynanan</p>
-              <p class="text-2xl font-bold text-green-600">
-                {{ playedMatchesCount }}
-              </p>
-            </div>
-            <div class="bg-white p-4 rounded-lg border border-gray-200">
-              <p class="text-xs text-gray-600 mb-1">Oynanmayan</p>
-              <p class="text-2xl font-bold text-orange-600">
-                {{ 96 - playedMatchesCount }}
-              </p>
-            </div>
-            <div class="bg-white p-4 rounded-lg border border-gray-200">
-              <p class="text-xs text-gray-600 mb-1">İlerleme</p>
-              <p class="text-2xl font-bold text-blue-600">
-                {{ Math.round((playedMatchesCount / 96) * 100) }}%
-              </p>
-            </div>
           </div>
         </div>
       </div>

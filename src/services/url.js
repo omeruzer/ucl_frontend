@@ -7,6 +7,7 @@ export const URL = {
   leagueDetail: `${baseUrl}/league/detail`,
   drawGroupsAndFixture: `${baseUrl}/league/draw-groups-and-fixture`,
   getGroups: (leagueId) => `${baseUrl}/league/get-groups/${leagueId}`,
+  resetLeague: `${baseUrl}/league/reset`,
 
   // Team
   teams: `${baseUrl}/team`,

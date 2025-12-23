@@ -62,6 +62,10 @@ export const leagueApi = {
   getGroups(leagueId) {
     return client.get(URL.getGroups(leagueId));
   },
+  resetLeague() {
+    return client.get(URL.resetLeague);
+  },
+
 };
 
 /**
