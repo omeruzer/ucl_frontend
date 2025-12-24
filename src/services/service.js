@@ -1,9 +1,7 @@
-// src/services/service.js
 import axios from "axios";
 import { URL } from "./url";
 import { BASE_URL } from "@/constant/constant";
 
-// axios client (React'teki client aynısı)
 const client = axios.create({
   baseURL: BASE_URL,
   headers: {
@@ -13,7 +11,6 @@ const client = axios.create({
   timeout: 10000,
 });
 
-// token interceptor
 client.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("token");
@@ -27,7 +24,6 @@ client.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// error interceptor (basit)
 client.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -55,15 +51,11 @@ client.interceptors.response.use(
   }
 );
 
-/**
- * LEAGUE API
- */
 export const leagueApi = {
   detail() {
     return client.get(URL.leagueDetail);
   },
   drawGroupsAndFixture(body) {
-    // body: { league_id: number }
     return client.post(URL.drawGroupsAndFixture, body);
   },
   getGroups(leagueId) {
@@ -74,9 +66,6 @@ export const leagueApi = {
   },
 };
 
-/**
- * TEAM API
- */
 export const teamApi = {
   all() {
     return client.get(URL.teams);
@@ -89,41 +78,30 @@ export const teamApi = {
   },
 };
 
-/**
- * PLAY API
- */
+
 export const playApi = {
   playNextGroupWeek(body) {
-    // body: { league_id: number } (senin backend ne bekliyorsa)
     return client.post(URL.playNextGroupWeek, body);
   },
 };
 
-/**
- * FIXTURE API
- */
+
 export const fixtureApi = {
   getGroupWeekFixtures(groupId, week, leagueId) {
     return client.get(URL.groupWeekFixtures(groupId, week, leagueId));
   },
 };
 
-/**
- * PLAYOFF API
- */
 export const playoffApi = {
-  // R16
   createR16(body) {
-    return client.post(URL.r16Create, body); // body: { league_id }
+    return client.post(URL.r16Create, body);
   },
   playR16NextLeg(body) {
-    return client.post(URL.r16PlayNextLeg, body); // body: { league_id }
+    return client.post(URL.r16PlayNextLeg, body);
   },
   getR16Matches(leagueId) {
     return client.get(URL.r16Matches(leagueId));
   },
-
-  // QF
   createQF(body) {
     return client.post(URL.qfCreate, body);
   },
@@ -133,8 +111,6 @@ export const playoffApi = {
   getQFMatches(leagueId) {
     return client.get(URL.qfMatches(leagueId));
   },
-
-  // SF
   createSF(body) {
     return client.post(URL.sfCreate, body);
   },
@@ -144,8 +120,6 @@ export const playoffApi = {
   getSFMatches(leagueId) {
     return client.get(URL.sfMatches(leagueId));
   },
-
-  // FINAL
   createFinal(body) {
     return client.post(URL.finalCreate, body);
   },
@@ -155,8 +129,6 @@ export const playoffApi = {
   getFinalMatch(leagueId) {
     return client.get(URL.finalMatch(leagueId));
   },
-
-  // CHAMPION
   getChampion(leagueId) {
     return client.get(URL.getChampion(leagueId));
   },

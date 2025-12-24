@@ -171,7 +171,6 @@ export default {
           this.successMessage =
             "Lig başarıyla sıfırlandı. Ana sayfaya yönlendiriliyorsunuz...";
 
-          // 1.5 saniye sonra ana sayfaya yönlendir ve sayfayı yenile
           setTimeout(() => {
             this.$router.push("/").then(() => {
               window.location.reload();
@@ -182,7 +181,6 @@ export default {
         this.errorMessage = err.message || "Lig sıfırlanırken bir hata oluştu";
         console.error(err);
 
-        // 3 saniye sonra hata mesajını kaldır
         setTimeout(() => {
           this.errorMessage = "";
         }, 3000);
